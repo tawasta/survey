@@ -33,6 +33,7 @@ class SurveyUserInputLine(models.Model):
         "answer_type",
         "value_char_box",
         "value_numerical_box",
+        "value_scale",
         "value_date",
         "value_datetime",
         "value_text_box",
@@ -41,15 +42,23 @@ class SurveyUserInputLine(models.Model):
     )
     def _compute_string_answer(self):
         for line in self:
-            if line.answer_type == "char_box" and line.value_char_box:
-                line.string_answer = line.value_char_box
-            if line.answer_type == "text_box" and line.value_text_box:
-                line.string_answer = str(line.value_text_box)
-            if line.answer_type == "numerical_box" and line.value_numerical_box:
-                line.string_answer = str(line.value_numerical_box)
-            if line.answer_type == "date" and line.value_date:
-                line.string_answer = str(format_date(self.env, line.value_date))
-            if line.answer_type == "datetime" and line.value_datetime:
-                line.string_answer = str(format_datetime(self.env, line.value_datetime))
-            if line.answer_type == "suggestion" and line.suggested_answer_id:
-                line.string_answer = str(line.suggested_answer_id.value)
+            line.string_answer = line._get_string_answer()
+
+    def _get_string_answer(self):
+        """The answer of the line as text; a skipped line has none."""
+        self.ensure_one()
+        if self.answer_type in ("char_box", "text_box"):
+            return self[f"value_{self.answer_type}"] or False
+        if self.answer_type == "numerical_box":
+            # 0 is an answer, and a whole number is shown without decimals
+            value = self.value_numerical_box
+            return str(int(value)) if value.is_integer() else str(value)
+        if self.answer_type == "scale":
+            return str(self.value_scale)
+        if self.answer_type == "date" and self.value_date:
+            return format_date(self.env, self.value_date)
+        if self.answer_type == "datetime" and self.value_datetime:
+            return format_datetime(self.env, self.value_datetime)
+        if self.answer_type == "suggestion":
+            return self.suggested_answer_id.value or False
+        return False

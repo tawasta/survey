@@ -19,7 +19,7 @@
 ##############################################################################
 {
     "name": "Survey String Answer",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Marketing/Surveys",
     "summary": "Save each answer value as string",
     "website": "https://github.com/tawasta/survey",

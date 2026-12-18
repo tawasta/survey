@@ -19,7 +19,7 @@
 ##############################################################################
 {
     "name": "Survey User Input Report XLSX",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Marketing/Surveys",
     "summary": "Print an xlsx report from survey user inputs",
     "website": "https://github.com/tawasta/survey",
@@ -28,7 +28,7 @@
     "application": False,
     "installable": True,
     "external_dependencies": {"python": ["xlsxwriter"]},
-    "depends": ["survey_string_answer", "report_xlsx"],
+    "depends": ["survey", "report_xlsx"],
     "data": [
         "report/survey_user_input_report_xlsx.xml",
     ],
