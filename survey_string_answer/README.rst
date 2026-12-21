@@ -7,6 +7,9 @@ Survey String Answer
 ====================
 * Compute each answer value as string. This makes reporting and data export
   easier. Used in XLSX answer reports and list views to quickly see answers.
+* Scale answers and the number 0 have their text too, and a whole number is
+  shown without decimals ("9", not "9.0"). The update fills the text of the
+  scale and number answers saved before.
 
 Configuration
 =============
@@ -28,6 +31,7 @@ Contributors
 
 * Miika Nissi <miika.nissi@futural.fi>
 * Joona Isoaho <joona.isoaho@futural.fi>
+* Valtteri Lattu <valtteri.lattu@futural.fi>
 
 Maintainer
 ----------

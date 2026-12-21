@@ -5,11 +5,22 @@
 =============================
 Survey User Input Report XLSX
 =============================
-* Print an xlsx report from survey user inputs
-* Report follows format:
-    - First few columns are field data from survey.user_input followed by all
-      survey questions (can be multiple surveys in one report) (Matrix questions
-      get their own column for each row)
+* Print an xlsx report from survey user inputs, one row per participation.
+* The first columns tell the survey, the respondent (contact or nickname),
+  the email, the creation time, the status and whether the participation is
+  a test entry.
+* Then each survey of the report has its questions as columns, under a row
+  with the survey title. Sections are not columns. A matrix has a column per
+  row ("Question: row") and a choice or matrix question that allows comments
+  has its own comment column.
+* Answers are written from their own values: numbers and scales as numbers,
+  dates and times as Excel dates in the user's timezone, several choices
+  separated by commas. Skipped questions are left empty.
+* The header rows and the first two columns stay visible when scrolling, the
+  columns can be filtered and long texts wrap.
+* Other reports can use the same layout with other rows, for example one row
+  per event registration with the answers of several surveys: they extend
+  ``_get_report_rows`` and ``_get_record_columns``.
 
 Configuration
 =============
@@ -17,15 +28,14 @@ Configuration
 
 Usage
 =====
-* Select some participations from list and click Print -> Print Survey
-  Participations to XLSX
+* Select participations in Surveys > Participations and click Print >
+  Survey Participations (Excel), or print one participation from its form.
 
 Known issues / Roadmap
 ======================
-* When getting reports for event attendees (society_event_core), each attendee
-  can have multiple survey answers (ie. basic information survey, allergy
-  information survey) - In this case attendees will have multiple rows in XLSX
-  report. Find a way to combine these in one row.
+* The report has one row per participation: an event attendee who answered
+  several surveys has several rows. A report with one row per registration
+  extends this report with its own rows.
 
 Credits
 =======
@@ -36,6 +46,7 @@ Contributors
 * Miika Nissi <miika.nissi@futural.fi>
 * Timo Talvitie <timo.talvitie@futural.fi>
 * Joona Isoaho <joona.isoaho@futural.fi>
+* Valtteri Lattu <valtteri.lattu@futural.fi>
 
 Maintainer
 ----------
